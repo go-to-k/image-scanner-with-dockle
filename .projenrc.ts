@@ -1,4 +1,5 @@
 import { awscdk } from 'projen';
+import { PullRequestLintTrigger } from 'projen/lib/github';
 import { TrailingComma, Transform } from 'projen/lib/javascript';
 const project = new awscdk.AwsCdkConstructLibrary({
   author: 'go-to-k',
@@ -60,6 +61,8 @@ const project = new awscdk.AwsCdkConstructLibrary({
   gitignore: ['*.js', '*.d.ts', 'cdk.out/'],
   githubOptions: {
     pullRequestLintOptions: {
+      // pull_request_target is restricted on public repos by default; the lint needs no write token
+      trigger: PullRequestLintTrigger.PULL_REQUEST,
       semanticTitleOptions: {
         types: ['feat', 'fix', 'chore', 'docs', 'test', 'refactor', 'ci'],
       },
