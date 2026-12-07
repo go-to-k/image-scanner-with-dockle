@@ -70,6 +70,8 @@ const project = new awscdk.AwsCdkConstructLibrary({
   },
   workflowNodeVersion: '24',
   npmTrustedPublishing: true,
+  releaseEnvironment: 'npm-publish',
+  jsiiReleaseVersion: '0.3.16',
   // deps: [],                /* Runtime dependencies of this module. */
   // description: undefined,  /* The description is just a string that helps people understand the purpose of the package. */
   // devDeps: [],             /* Build dependencies for this module. */
